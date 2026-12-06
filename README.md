@@ -9,8 +9,18 @@ physics-informed machine learning for ECG analysis, cardiac imaging and digital 
 
 ## About this repo
 
-A single static page (`index.html`, images in `assets/img/`) with no build step and no external dependencies,
-served by GitHub Pages from the `main` branch. On wide screens a sidebar table of contents follows the scroll. It adapts to light and dark mode, works on phones, and prints cleanly.
+A static site with no build step and no external requests, served by GitHub Pages from the `main` branch.
+
+| Path | What it holds |
+|---|---|
+| `index.html` | All page content, one `<section>` per part |
+| `assets/css/site.css` | Styles, light/dark themes |
+| `assets/js/site.js` | Interactions: theme toggle, scroll spy, reveal, lightbox, copy email, and the hero's interactive tissue model |
+| `assets/img/` | Photos and screenshots |
+| `assets/fonts/` | Self-hosted Inter and Instrument Serif (SIL OFL, licenses included) |
+
+The hero's tissue panel is a toy excitable-medium model (Greenberg–Hastings cellular automaton) with
+fibre-aligned neighbourhoods; it pauses when off screen and respects reduced-motion settings. It adapts to light and dark mode, works on phones, and prints cleanly.
 
 ## Preview locally
 
