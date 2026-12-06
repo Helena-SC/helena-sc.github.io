@@ -1,146 +1,701 @@
 <!doctype html>
-<html lang="zh">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Shichang Lian</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shichang Lian · Ph.D. Student, Machine Learning for Cardiac Electrophysiology</title>
+  <meta name="description" content="Shichang Lian is a Ph.D. student at Rochester Institute of Technology (Computational Biomedicine Lab) building physics-informed machine learning for ECG analysis, cardiac imaging and digital twins. Publications in IEEE TBME and MICCAI. Open to research and ML internships.">
+  <meta name="author" content="Shichang Lian">
+  <link rel="canonical" href="https://helena-sc.github.io/Personal-Web-Helena/">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Shichang Lian · Machine Learning for Cardiac Electrophysiology">
+  <meta property="og:description" content="Ph.D. student at RIT building physics-informed ML for ECG analysis, cardiac imaging and digital twins. IEEE TBME, MICCAI 2025.">
+  <meta property="og:url" content="https://helena-sc.github.io/Personal-Web-Helena/">
+  <meta name="theme-color" content="#b4232c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b4232c'/%3E%3Cpath d='M3 17h6l2-4 3 10 4-17 3 11h8' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Shichang Lian",
+    "jobTitle": "Ph.D. Student",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "Rochester Institute of Technology" },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "Sun Yat-sen University" },
+      { "@type": "CollegeOrUniversity", "name": "Central South University" }
+    ],
+    "url": "https://helena-sc.github.io/Personal-Web-Helena/",
+    "email": "mailto:sl5074@rit.edu",
+    "sameAs": ["https://github.com/Helena-SC"],
+    "knowsAbout": ["Machine learning", "Electrocardiographic imaging", "Cardiac electrophysiology", "Graph neural networks", "Physics-informed neural networks", "Time-series forecasting", "Meta-learning"]
+  }
+  </script>
   <style>
+    :root {
+      --bg: #fafaf7;
+      --surface: #ffffff;
+      --text: #1c1d21;
+      --muted: #5b5f6a;
+      --border: #e7e5df;
+      --accent: #b4232c;
+      --accent-soft: #fbecec;
+      --chip: #f3f2ee;
+      --shadow: 0 1px 2px rgba(20, 20, 30, .04), 0 8px 24px rgba(20, 20, 30, .06);
+      --radius: 14px;
+      --max: 1040px;
+      --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+      color-scheme: light dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1115;
+        --surface: #161922;
+        --text: #e8e9ec;
+        --muted: #a2a7b3;
+        --border: #262a35;
+        --accent: #ff6b72;
+        --accent-soft: #2a1619;
+        --chip: #1f232e;
+        --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: system-ui, sans-serif;
-      background: linear-gradient(135deg, #1e3c72, #2a5298);
-      color: #333;
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
     }
-    header {
-      text-align: center;
-      color: white;
-      padding: 3rem 1rem 2rem;
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+    .skip {
+      position: absolute; left: -999px; top: 8px; z-index: 100;
+      background: var(--surface); color: var(--text); padding: .5rem .9rem; border-radius: 8px;
     }
-    header h1 {
-      margin: 0;
-      font-size: 2.5rem;
+    .skip:focus { left: 8px; }
+
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.5rem; }
+
+    /* ---------- Navigation ---------- */
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: saturate(160%) blur(10px);
+      -webkit-backdrop-filter: saturate(160%) blur(10px);
+      border-bottom: 1px solid var(--border);
     }
-    header p {
-      margin-top: 0.5rem;
-      font-size: 1.2rem;
-      opacity: 0.9;
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 60px; }
+    .brand { font-weight: 700; color: var(--text); text-decoration: none; letter-spacing: -.01em; white-space: nowrap; }
+    .nav ul { display: flex; gap: .15rem; list-style: none; margin: 0; padding: 0; overflow-x: auto; scrollbar-width: none; }
+    .nav ul::-webkit-scrollbar { display: none; }
+    .nav li a {
+      display: block; padding: .35rem .65rem; border-radius: 999px;
+      color: var(--muted); text-decoration: none; font-size: .9rem; white-space: nowrap;
     }
-    main {
-      max-width: 900px;
-      margin: -40px auto 2rem;
-      padding: 0 1rem;
+    .nav li a:hover, .nav li a.active { color: var(--text); background: var(--chip); }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 5.5rem 0 3rem; position: relative; overflow: hidden; }
+    .eyebrow {
+      font-size: .82rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--muted); margin: 0 0 1rem;
     }
+    .hero h1 {
+      font-family: var(--serif); font-weight: 600;
+      font-size: clamp(2.6rem, 6vw, 4.2rem); line-height: 1.05; letter-spacing: -.02em; margin: 0;
+    }
+    .tagline { font-size: clamp(1.1rem, 2.1vw, 1.32rem); color: var(--muted); max-width: 42rem; margin: 1.25rem 0 0; }
+    .tagline strong { color: var(--text); font-weight: 600; }
+    .status {
+      display: inline-flex; align-items: center; gap: .55rem; margin-top: 1.6rem;
+      padding: .4rem .85rem; border-radius: 999px; font-size: .9rem; font-weight: 500;
+      background: var(--accent-soft); color: var(--accent);
+    }
+    .status::before {
+      content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor;
+      box-shadow: 0 0 0 0 currentColor; animation: pulse 2.4s ease-out infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 55%, transparent); }
+      80%, 100% { box-shadow: 0 0 0 8px transparent; }
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .7rem 1.15rem; border-radius: 10px; font-weight: 600; font-size: .95rem;
+      text-decoration: none; border: 1px solid var(--border); color: var(--text); background: var(--surface);
+      transition: transform .15s ease, border-color .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--muted); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    @media (prefers-color-scheme: dark) { .btn.primary { color: #1a0d0e; } }
+    .btn svg { width: 18px; height: 18px; flex: none; }
+
+    .ecg { display: block; width: 100%; height: 90px; margin-top: 3.25rem; }
+    .ecg path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .ecg .base { stroke: var(--border); stroke-width: 2; }
+    .ecg .sweep {
+      stroke: var(--accent); stroke-width: 2.5;
+      stroke-dasharray: 140 860; stroke-dashoffset: 1000;
+      animation: sweep 5s linear infinite;
+    }
+    @keyframes sweep { to { stroke-dashoffset: 0; } }
+
+    /* ---------- Highlights ---------- */
+    .highlights { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+    .highlights li {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.1rem 1.25rem; box-shadow: var(--shadow);
+    }
+    .highlights b { display: block; font-size: 1.02rem; margin-bottom: .2rem; }
+    .highlights span { color: var(--muted); font-size: .92rem; line-height: 1.5; display: block; }
+
+    /* ---------- Sections ---------- */
+    section { padding: 4.5rem 0 0; scroll-margin-top: 60px; }
+    .section-head { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.75rem; }
+    .section-head h2 {
+      font-family: var(--serif); font-weight: 600; font-size: 1.95rem; letter-spacing: -.01em; margin: 0;
+    }
+    .section-head .num { font-size: .85rem; color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .section-head::after { content: ""; flex: 1; height: 1px; background: var(--border); transform: translateY(-6px); }
+    .lead { max-width: 46rem; }
+    .lead p { margin: 0 0 1rem; }
+    .muted { color: var(--muted); }
+
+    /* ---------- Cards ---------- */
+    .grid { display: grid; gap: 1.25rem; }
+    .grid.three { grid-template-columns: repeat(3, 1fr); }
+    .grid.two { grid-template-columns: repeat(2, 1fr); }
     .card {
-      background: white;
-      border-radius: 16px;
-      padding: 2rem;
-      margin-bottom: 2rem;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.5rem; box-shadow: var(--shadow); display: flex; flex-direction: column;
     }
-    h2 {
-      margin-top: 0;
-      color: #1e3c72;
-      border-bottom: 2px solid #eee;
-      padding-bottom: 0.3rem;
+    .card h3 { font-size: 1.1rem; line-height: 1.35; margin: 0 0 .5rem; letter-spacing: -.005em; }
+    .card p { margin: 0 0 1rem; color: var(--muted); font-size: .96rem; }
+    .card .icon {
+      width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center;
+      background: var(--accent-soft); color: var(--accent); margin-bottom: 1rem;
     }
-    ul {
-      padding-left: 1.2rem;
+    .card .icon svg { width: 22px; height: 22px; }
+    .card.featured { grid-column: 1 / -1; border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
+    .card.featured h3 { font-size: 1.25rem; }
+    .card.featured p { max-width: 52rem; }
+    .kicker {
+      font-size: .76rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: .45rem;
     }
-    a {
-      color: #2a5298;
-      text-decoration: none;
+    .chips { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: auto 0 0; padding: 0; }
+    .chips li {
+      font-size: .8rem; padding: .2rem .6rem; border-radius: 999px;
+      background: var(--chip); color: var(--muted); border: 1px solid var(--border);
     }
-    a:hover {
-      text-decoration: underline;
+    .links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: 1rem; font-size: .92rem; font-weight: 600; }
+    .links a { text-decoration: none; }
+    .links a:hover { text-decoration: underline; }
+    .sub { font-size: 1.15rem; font-weight: 600; margin: 2.5rem 0 1rem; }
+
+    /* ---------- Timeline ---------- */
+    .timeline { list-style: none; margin: 0 0 0 .4rem; padding: 0; border-left: 2px solid var(--border); }
+    .timeline > li { position: relative; padding: 0 0 2.25rem 1.75rem; }
+    .timeline > li:last-child { padding-bottom: .25rem; }
+    .timeline > li::before {
+      content: ""; position: absolute; left: -8px; top: .42rem; width: 14px; height: 14px; border-radius: 50%;
+      background: var(--bg); border: 3px solid var(--accent);
     }
-    footer {
-      text-align: center;
-      color: white;
-      padding: 1rem;
-      font-size: 0.9rem;
-      opacity: 0.8;
+    .tl-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .1rem 1rem; }
+    .tl-role { font-weight: 650; font-size: 1.08rem; margin: 0; }
+    .tl-date { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .tl-org { color: var(--muted); margin: .1rem 0 .55rem; font-size: .96rem; }
+    .points { margin: 0; padding-left: 1.1rem; max-width: 52rem; }
+    .points li { margin-bottom: .35rem; }
+    .points li::marker { color: var(--accent); }
+
+    /* ---------- Publications ---------- */
+    .pubs { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+    .pub {
+      display: grid; grid-template-columns: 5.5rem 1fr; gap: 1.25rem;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.35rem 1.5rem; box-shadow: var(--shadow);
     }
-    .pub-item {
-      margin-bottom: 1.2rem;
+    .pub .year { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; color: var(--accent); line-height: 1.2; }
+    .pub .title { font-weight: 600; line-height: 1.4; margin: 0 0 .3rem; }
+    .pub .authors, .pub .venue { margin: 0; font-size: .94rem; color: var(--muted); }
+    .pub .authors strong { color: var(--text); }
+    .pub .venue em { color: var(--text); }
+    .badge {
+      display: inline-block; font-size: .72rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+      padding: .12rem .5rem; border-radius: 6px; background: var(--accent-soft); color: var(--accent);
+      vertical-align: 2px; margin-left: .35rem; white-space: nowrap;
     }
-    .pub-title {
-      font-weight: bold;
+    .pub .links { margin-top: .6rem; }
+
+    /* ---------- Education ---------- */
+    .edu .degree { font-weight: 600; margin: 0 0 .5rem; color: var(--text); font-size: .98rem; }
+    .edu .meta { margin: 0 0 .3rem; font-size: .92rem; color: var(--muted); }
+    .edu .meta b { color: var(--text); font-weight: 600; }
+
+    /* ---------- Skills ---------- */
+    .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+    .skills h3 { font-size: .95rem; margin: 0 0 .8rem; }
+    .skills .chips { margin-top: 0; }
+    .skills .chips li { font-size: .85rem; }
+    .note { margin: 1.25rem 0 0; color: var(--muted); font-size: .95rem; }
+    .note b { color: var(--text); }
+
+    /* ---------- Honors ---------- */
+    .honors-grid { align-items: start; }
+    .honors-grid .chips { margin-top: 0; }
+    .honors { list-style: none; margin: 0; padding: 0; }
+    .honors li { display: grid; grid-template-columns: 3.4rem 1fr; gap: .75rem; padding: .55rem 0; border-top: 1px solid var(--border); font-size: .95rem; }
+    .honors li:first-child { border-top: 0; padding-top: 0; }
+    .honors .y { color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .honors .what { color: var(--muted); }
+    .honors .what b { color: var(--text); font-weight: 600; }
+
+    /* ---------- Beyond / Contact ---------- */
+    .beyond { display: flex; flex-wrap: wrap; gap: .6rem; list-style: none; margin: 0; padding: 0; }
+    .beyond li {
+      padding: .5rem .95rem; border-radius: 999px; background: var(--surface);
+      border: 1px solid var(--border); font-size: .95rem;
     }
-    .pub-venue {
-      font-style: italic;
-      color: #555;
+    .contact {
+      margin-top: 4.5rem; padding: 2.5rem; border-radius: calc(var(--radius) + 4px);
+      background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem;
+    }
+    .contact h2 { font-family: var(--serif); font-weight: 600; font-size: 1.8rem; margin: 0 0 .35rem; }
+    .contact p { margin: 0; color: var(--muted); max-width: 34rem; }
+
+    footer { padding: 2.5rem 0 3rem; color: var(--muted); font-size: .88rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 960px) {
+      .brand { display: none; }
+      .nav .wrap { justify-content: center; }
+    }
+    @media (max-width: 880px) {
+      .grid.three, .skills, .highlights { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 16px; }
+      .hero { padding: 3.5rem 0 2rem; }
+      .highlights, .grid.three, .grid.two, .skills { grid-template-columns: 1fr; }
+      .pub { grid-template-columns: 1fr; gap: .4rem; }
+      .contact { padding: 1.75rem; }
+      .nav .wrap { justify-content: flex-start; }
+      .timeline > li { padding-left: 1.25rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .ecg .sweep, .status::before { animation: none; }
+      .ecg .sweep { stroke-dasharray: none; }
+      .btn { transition: none; }
+    }
+    @media print {
+      .nav, .ecg, .actions, .skip { display: none; }
+      body { background: #fff; color: #000; font-size: 11pt; }
+      .card, .pub, .highlights li, .contact { box-shadow: none; break-inside: avoid; }
+      section { padding-top: 1.5rem; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Shichang Lian</h1>
-    <p>CS PhD | ECGi · Time-series · Hybrid modeling</p>
-  </header>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <main>
-    <div class="card">
-      <h2>About Me</h2>
-      <p>
-        I am a Computer Science Ph.D. student working at the intersection of machine learning, cardiac electrophysiology, and electrocardiographic imaging (ECGi). My research focuses on developing data-driven and physics-informed models for ECG signal analysis, cardiac surface potential reconstruction, and ischemia/arrhythmia localization. I am particularly interested in time-series forecasting, state space models, meta-learning, graph neural networks, and hybrid modeling methods for personalized cardiac diagnosis.
-      </p>
-    </div>
-
-    <div class="card">
-      <h2>Publications</h2>
-      <div class="pub-item">
-        <div class="pub-title">
-          Frequency-enhanced geometric-constrained reconstruction for localizing myocardial infarction in 12-lead electrocardiograms
-        </div>
-        <div class="pub-authors">
-          <strong>Lian S</strong>, Gao Z, Wang H, et al.
-        </div>
-        <div class="pub-venue">
-          IEEE Transactions on Biomedical Engineering, 2024, 71(9): 2599–2611.
-        </div>
-      </div>
-
-      <div class="pub-item">
-        <div class="pub-title">
-          Artificial intelligence–based accurate myocardial infarction mapping using 12-lead electrocardiography
-        </div>
-        <div class="pub-authors">
-          Wang H, Gao Z, Zhang H, Zhu Y, <strong>Lian S</strong>, et al.
-        </div>
-        <div class="pub-venue">
-          European Heart Journal - Digital Health, 2025, ztaf077. 
-          <a href="https://doi.org/10.1093/ehjdh/ztaf077" target="_blank">[DOI]</a>
-        </div>
-      </div>
-    </div>
-    
-
-    <div class="card">
-      <h2>Interests & Hobbies</h2>
+  <nav class="nav" aria-label="Primary">
+    <div class="wrap">
+      <a class="brand" href="#top">Shichang Lian</a>
       <ul>
-        <li>Researching ECGi and cardiac modeling</li>
-        <li>Exploring new machine learning techniques</li>
-        <li>Cooking</li>
-        <li>Traveling and discovering local food</li>
-        <li>Landscape Photography</li>
-        <li>Philosophy</li>
-        <li>Table tennis</li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
     </div>
+  </nav>
 
-    <div class="card">
-      <h2>Contact</h2>
-      <p>Email: <a href="mailto:sl5074@rit.edu">sl5074@rit.edu</a></p>
-      <p>GitHub: <a href="https://github.com/Helena-SC">Helena-SC</a></p>
+  <header class="hero" id="top">
+    <div class="wrap">
+      <p class="eyebrow">Ph.D. Student · Computational Biomedicine Lab · Rochester Institute of Technology</p>
+      <h1>Shichang Lian</h1>
+      <p class="tagline">
+        I build <strong>physics-informed machine learning</strong> that reads the heart's electrical activity,
+        from 12-lead ECGs to 3D cardiac reconstruction, simulation and patient digital twins.
+      </p>
+      <p class="status">Open to research &amp; machine learning internships</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:sl5074@rit.edu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          Email me
+        </a>
+        <a class="btn" href="https://github.com/Helena-SC" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          GitHub
+        </a>
+        <a class="btn" href="#publications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5"/><path d="M8 7h8M8 11h6"/></svg>
+          Publications
+        </a>
+      </div>
+
+      <svg class="ecg" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path class="base" pathLength="1000" d="M0,60 l20,0 q7,-8 14,0 l10,0 l4,6 l6,-52 l6,70 l5,-24 l15,0 q12,-16 24,0 l46,0 l20,0 q7,-8 14,0 l10,0 l4,6 l6,-52 l6,70 l5,-24 l15,0 q12,-16 24,0 l46,0 l20,0 q7,-8 14,0 l10,0 l4,6 l6,-52 l6,70 l5,-24 l15,0 q12,-16 24,0 l46,0 l20,0 q7,-8 14,0 l10,0 l4,6 l6,-52 l6,70 l5,-24 l15,0 q12,-16 24,0 l46,0"/>
+        <path class="sweep" pathLength="1000" d="M0,60 l20,0 q7,-8 14,0 l10,0 l4,6 l6,-52 l6,70 l5,-24 l15,0 q12,-16 24,0 l46,0 l20,0 q7,-8 14,0 l10,0 l4,6 l6,-52 l6,70 l5,-24 l15,0 q12,-16 24,0 l46,0 l20,0 q7,-8 14,0 l10,0 l4,6 l6,-52 l6,70 l5,-24 l15,0 q12,-16 24,0 l46,0 l20,0 q7,-8 14,0 l10,0 l4,6 l6,-52 l6,70 l5,-24 l15,0 q12,-16 24,0 l46,0"/>
+      </svg>
+
+      <ul class="highlights" aria-label="Highlights">
+        <li><b>3 peer-reviewed papers</b><span>First-author IEEE TBME, plus MICCAI 2025 and EHJ – Digital Health</span></li>
+        <li><b>Reviewer for NeurIPS &amp; ICLR</b><span>Also IEEE JBHI and IEEE TCE</span></li>
+        <li><b>Clinical collaboration</b><span>12-lead ECG infarct localization with Beijing Anzhen Hospital</span></li>
+        <li><b>GPA 3.945 / 4.0</b><span>Ph.D. coursework at RIT, incl. Deep Learning and Statistical ML</span></li>
+      </ul>
     </div>
+  </header>
+
+  <main id="main" class="wrap">
+
+    <section id="about" aria-labelledby="about-h">
+      <div class="section-head"><span class="num">01</span><h2 id="about-h">About</h2></div>
+      <div class="lead">
+        <p>
+          I am a Ph.D. student in Computing and Information Sciences at Rochester Institute of Technology, advised by
+          Prof. Linwei Wang in the Computational Biomedicine Laboratory. I work where machine learning meets cardiac
+          electrophysiology and electrocardiographic imaging (ECGi). I build models that take noninvasive signals, like
+          12-lead ECGs and body-surface potentials, and work out what the heart is doing electrically: where an infarct
+          sits, how ischemia progresses, and how heart-surface activity shows up on the torso.
+        </p>
+        <p>
+          My work pairs deep learning with physics. Alongside the learning models, I write GPU cardiac simulators, run
+          openCARP pipelines and reconstruct patient torsos from CT and MRI, so models can be trained on, and checked
+          against, known physiology. I am especially interested in <strong>time-series forecasting</strong>,
+          <strong>state space models</strong>, <strong>meta-learning</strong>, <strong>graph neural networks</strong>
+          and <strong>physics-informed machine learning</strong> for personalized diagnosis.
+        </p>
+        <p>
+          Before RIT, I earned an M.S. in Biomedical Engineering at Sun Yat-sen University, where my infarct-localization
+          work led to a first-author IEEE TBME paper and a clinical collaboration with Beijing Anzhen Hospital. I hold a
+          B.S. in Electronic Information Science and Technology from Central South University.
+        </p>
+      </div>
+    </section>
+
+    <section id="research" aria-labelledby="research-h">
+      <div class="section-head"><span class="num">02</span><h2 id="research-h">Research Focus</h2></div>
+      <div class="grid three">
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l2-5 4 12 3-9 2 2h5"/></svg></div>
+          <h3>ECG imaging &amp; infarct localization</h3>
+          <p>Reconstructing cardiac electrical activity from body-surface ECGs and localizing myocardial infarction with frequency-enhanced, geometry-constrained deep models.</p>
+          <ul class="chips"><li>Inverse problems</li><li>12-lead ECG</li><li>Deep learning</li></ul>
+        </article>
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="12" cy="9" r="2"/><path d="M7 6h10M6.5 7.5l4.5 9M17.5 7.5l-4.5 9M12 11v5"/></svg></div>
+          <h3>Few-shot forecasting of disease progression</h3>
+          <p>Hybrid sequence models, graph neural networks and neural ODEs that forecast how ischemia evolves on 3D heart geometry, with meta-learning to adapt from a few signals per patient.</p>
+          <ul class="chips"><li>Meta-learning</li><li>GNNs</li><li>Neural ODEs</li></ul>
+        </article>
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg></div>
+          <h3>Physics-informed models &amp; digital twins</h3>
+          <p>Physics-informed neural networks and simulation of cardiac electrophysiology on patient-specific heart and torso models built from CT and MRI.</p>
+          <ul class="chips"><li>PINNs</li><li>Bidomain model</li><li>openCARP</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="experience" aria-labelledby="experience-h">
+      <div class="section-head"><span class="num">03</span><h2 id="experience-h">Research Experience</h2></div>
+      <ol class="timeline">
+        <li>
+          <div class="tl-head">
+            <h3 class="tl-role">Ph.D. Researcher · Computational Biomedicine Laboratory</h3>
+            <span class="tl-date">Aug 2024 – Present</span>
+          </div>
+          <p class="tl-org">Rochester Institute of Technology · Rochester, NY · Advisor: Prof. Linwei Wang</p>
+          <ul class="points">
+            <li>Started and lead the project <em>Cardiac Acute Ischemia Progression Prediction through Electrophysiology Imaging</em>.</li>
+            <li>Developing an unsupervised, meta-learning-based hybrid sequence prediction framework that predicts ischemia progression from few-shot electrophysiology signals, especially the 12-lead ECG.</li>
+            <li>Built the simulation and geometry tooling behind it: a GPU bidomain simulator, an openCARP lead-field 12-lead ECG pipeline, and CT/MRI torso reconstruction.</li>
+            <li>Contributed to <em>Meta-learning Physics-Informed Neural Networks for Personalized Cardiac Modeling</em> (MICCAI 2025).</li>
+          </ul>
+        </li>
+        <li>
+          <div class="tl-head">
+            <h3 class="tl-role">Graduate Researcher · Health Informatics &amp; Computing Team</h3>
+            <span class="tl-date">Sep 2021 – Jun 2024</span>
+          </div>
+          <p class="tl-org">Sun Yat-sen University · Shenzhen, China · Advisor: Prof. Heye Zhang</p>
+          <ul class="points">
+            <li>Started and led the project <em>Cardiac Electrophysiology Reconstruction Based on 12-Lead ECG</em>, published as first author in IEEE Transactions on Biomedical Engineering (2024).</li>
+            <li>Worked with Beijing Anzhen Hospital on a clinical ECG-based myocardial infarction localization algorithm and co-authored the resulting clinical paper in European Heart Journal – Digital Health (2025).</li>
+            <li>Developed a clinical tool that localizes myocardial infarction to the standard 17-segment model from the standard 12-lead ECG.</li>
+          </ul>
+        </li>
+        <li>
+          <div class="tl-head">
+            <h3 class="tl-role">Undergraduate Researcher · 2D Atomic Crystals Research Team</h3>
+            <span class="tl-date">Sep 2019 – Jun 2021</span>
+          </div>
+          <p class="tl-org">Central South University · Changsha, China · Advisor: Prof. Han Huang</p>
+          <ul class="points">
+            <li>Led a team studying an ultrathin gate dielectric layer on graphene using modified MoX<sub>2</sub> as a seed layer; completed the project and wrote the resulting paper.</li>
+            <li>Completed a national/provincial-level student innovation project, rated an "Excellent Project" and given the Outstanding Paper Award (2020).</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-h">
+      <div class="section-head"><span class="num">04</span><h2 id="projects-h">Selected Projects</h2></div>
+
+      <div class="grid two">
+        <article class="card featured">
+          <div class="kicker">Research · Published · Clinical</div>
+          <h3>Myocardial infarction localization from the 12-lead ECG</h3>
+          <p>A frequency-enhanced, geometry-constrained deep model that reconstructs cardiac electrical activity from the standard 12-lead ECG to localize myocardial infarction. With Beijing Anzhen Hospital, I turned it into a clinical tool that localizes infarcts to the standard 17-segment model.</p>
+          <ul class="chips"><li>Deep learning</li><li>Inverse problems</li><li>Signal processing</li><li>Clinical validation</li></ul>
+          <div class="links">
+            <a href="https://doi.org/10.1109/TBME.2024.3382050" target="_blank" rel="noopener">IEEE TBME 2024 ↗</a>
+            <a href="https://doi.org/10.1093/ehjdh/ztaf077" target="_blank" rel="noopener">EHJ – Digital Health 2025 ↗</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="kicker">Research · Ongoing</div>
+          <h3>Predicting acute ischemia progression</h3>
+          <p>An unsupervised, meta-learning-based hybrid sequence model that predicts how ischemia progresses from few-shot electrophysiology signals. An encoder–decoder with a graph neural ODE learns diffusion-like dynamics on the 3D heart mesh. It is evaluated on signal reconstruction (RMSE, correlation, SSIM) and ischemia localization.</p>
+          <ul class="chips"><li>PyTorch</li><li>PyTorch Geometric</li><li>Neural ODE</li><li>Meta-learning</li></ul>
+        </article>
+
+        <article class="card">
+          <div class="kicker">Research · Simulation</div>
+          <h3>GPU cardiac bidomain simulator</h3>
+          <p>A PyTorch implementation of the passive bidomain model that runs on GPU over volumetric and meshfree heart geometries, with anisotropic conduction. It generates large sets of transmembrane-potential and electrogram sequences for training, and exports results to VTK/ParaView.</p>
+          <ul class="chips"><li>PyTorch</li><li>GPU computing</li><li>Meshfree methods</li><li>ParaView</li></ul>
+        </article>
+
+        <article class="card">
+          <div class="kicker">Research · Pipeline</div>
+          <h3>12-lead ECG from openCARP lead fields</h3>
+          <p>An end-to-end pipeline that places a simulated heart inside a patient torso mesh, maps electrode positions to mesh nodes, and computes the 12-lead ECG from transmembrane potentials with openCARP's lead-field method. Validated quantitatively against phie recovery, with every physiological parameter checked against the literature.</p>
+          <ul class="chips"><li>openCARP</li><li>carputils</li><li>meshtool</li><li>Python</li></ul>
+        </article>
+
+        <article class="card">
+          <div class="kicker">Research · Medical imaging</div>
+          <h3>Torso reconstruction &amp; ECG electrode localization</h3>
+          <p>Extended Oxford's open-source TORSO-MPP mesh-personalization pipeline: a Linux port, CT-to-point-cloud export, resumable long-running fits, and a tool to compare 12-lead electrode placements. Ran a topology-informed deep electrode localizer on paired CT and MRI scans to compare the two modalities.</p>
+          <ul class="chips"><li>MATLAB</li><li>Python</li><li>DICOM</li><li>CT / MRI</li></ul>
+        </article>
+      </div>
+
+      <h3 class="sub">Software engineering &amp; side projects</h3>
+      <div class="grid three">
+        <article class="card">
+          <div class="kicker">Team project</div>
+          <h3>TaskMaster: collaborative task manager API</h3>
+          <p>A REST backend built over three agile sprints, with JWT auth, role-based access control, teams, subtasks, multi-user assignment, recurring tasks (iCalendar RRULE) and automated tests.</p>
+          <ul class="chips"><li>Flask</li><li>SQLAlchemy</li><li>REST</li><li>JWT</li><li>SQL</li></ul>
+        </article>
+
+        <article class="card">
+          <div class="kicker">Web · Live</div>
+          <h3>TFT Beginner Hub</h3>
+          <p>A free, bilingual (English / 中文) beginner guide to Teamfight Tactics that collects tips scattered across TikTok, Xiaohongshu and Discord. Static site with a custom i18n layer, quizzes and per-patch data updates.</p>
+          <ul class="chips"><li>JavaScript</li><li>HTML / CSS</li><li>i18n</li><li>Netlify</li></ul>
+          <div class="links"><a href="https://tft-beginner-hub.netlify.app" target="_blank" rel="noopener">Live site ↗</a></div>
+        </article>
+
+        <article class="card">
+          <div class="kicker">Graphics · Live</div>
+          <h3>Ocean Wave Simulation</h3>
+          <p>A real-time 3D ocean in the browser: Gerstner waves with adjustable wind, foam, sky and sun reflection, and orbit camera controls.</p>
+          <ul class="chips"><li>Three.js</li><li>WebGL</li><li>JavaScript</li></ul>
+          <div class="links">
+            <a href="https://helena-sc.github.io/ocean-wave-sim/" target="_blank" rel="noopener">Live demo ↗</a>
+            <a href="https://github.com/Helena-SC/ocean-wave-sim" target="_blank" rel="noopener">Code ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="publications" aria-labelledby="publications-h">
+      <div class="section-head"><span class="num">05</span><h2 id="publications-h">Publications</h2></div>
+      <ol class="pubs" reversed>
+        <li class="pub">
+          <div class="year">2025</div>
+          <div>
+            <p class="title">Meta-learning Physics-Informed Neural Networks for Personalized Cardiac Modeling</p>
+            <p class="authors">Maryam Toloubidokhti, Ryan Missel, <strong>Shichang Lian</strong>, Linwei Wang</p>
+            <p class="venue"><em>Medical Image Computing and Computer Assisted Intervention (MICCAI)</em>, 2025. Lecture Notes in Computer Science.</p>
+            <div class="links"><a href="https://doi.org/10.1007/978-3-032-04927-8_33" target="_blank" rel="noopener">DOI ↗</a></div>
+          </div>
+        </li>
+        <li class="pub">
+          <div class="year">2025</div>
+          <div>
+            <p class="title">Artificial intelligence–based accurate myocardial infarction mapping using 12-lead electrocardiography</p>
+            <p class="authors">Hui Wang, Zhifan Gao, Heye Zhang, Yuzhen Zhu, <strong>Shichang Lian</strong>, et al.</p>
+            <p class="venue"><em>European Heart Journal – Digital Health</em>, 2025, ztaf077.</p>
+            <div class="links"><a href="https://doi.org/10.1093/ehjdh/ztaf077" target="_blank" rel="noopener">DOI ↗</a></div>
+          </div>
+        </li>
+        <li class="pub">
+          <div class="year">2024</div>
+          <div>
+            <p class="title">Frequency-enhanced geometric-constrained reconstruction for localizing myocardial infarction in 12-lead electrocardiograms <span class="badge">First author</span></p>
+            <p class="authors"><strong>Shichang Lian</strong>, Zhifan Gao, Hui Wang, Xiujian Liu, Lei Xu, Huafeng Liu, Heye Zhang</p>
+            <p class="venue"><em>IEEE Transactions on Biomedical Engineering</em>, 2024, 71(9): 2599–2611.</p>
+            <div class="links"><a href="https://doi.org/10.1109/TBME.2024.3382050" target="_blank" rel="noopener">DOI ↗</a></div>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="education" aria-labelledby="education-h">
+      <div class="section-head"><span class="num">06</span><h2 id="education-h">Education</h2></div>
+      <div class="grid three edu">
+        <article class="card">
+          <div class="kicker">Aug 2024 – Present</div>
+          <h3>Rochester Institute of Technology</h3>
+          <p class="degree">Ph.D., Computing and Information Sciences</p>
+          <p class="meta"><b>GPA</b> 3.945 / 4.0</p>
+          <p class="meta"><b>Coursework</b> Deep Learning, Statistical Machine Learning</p>
+        </article>
+        <article class="card">
+          <div class="kicker">Sep 2021 – Jun 2024</div>
+          <h3>Sun Yat-sen University</h3>
+          <p class="degree">M.S., Biomedical Engineering</p>
+          <p class="meta"><b>Coursework</b> Machine Learning, Biostatistics, Frontier Techniques in Medical Instrumentation</p>
+        </article>
+        <article class="card">
+          <div class="kicker">Sep 2017 – Jun 2021</div>
+          <h3>Central South University</h3>
+          <p class="degree">B.S., Electronic Information Science and Technology</p>
+          <p class="meta"><b>Coursework</b> Digital Signal Processing, RF Circuit Design, Modern Communication Systems, Semiconductor Technology</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-h">
+      <div class="section-head"><span class="num">07</span><h2 id="skills-h">Skills</h2></div>
+      <div class="skills">
+        <div class="card">
+          <h3>Machine learning &amp; signals</h3>
+          <ul class="chips">
+            <li>PyTorch</li><li>PyTorch Geometric</li><li>Graph neural networks</li><li>Neural ODEs</li>
+            <li>Meta-learning</li><li>Physics-informed ML</li><li>Time-series forecasting</li>
+            <li>Biomedical signal processing</li><li>Inverse problems</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Cardiac modeling &amp; imaging</h3>
+          <ul class="chips">
+            <li>Cardiac electrophysiology</li><li>ECG / ECGi</li><li>openCARP</li><li>Bidomain simulation</li>
+            <li>3D Slicer</li><li>ITK-SNAP</li><li>Mimics</li><li>ParaView</li><li>VTK</li><li>CT / MRI (DICOM)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Programming &amp; tools</h3>
+          <ul class="chips">
+            <li>Python</li><li>MATLAB</li><li>C++</li><li>JavaScript</li><li>HTML / CSS</li><li>Flask</li>
+            <li>SQL / SQLAlchemy</li><li>Git</li><li>Linux</li><li>LaTeX</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note"><b>Languages:</b> English (IELTS 7.0) · Mandarin Chinese</p>
+    </section>
+
+    <section id="honors" aria-labelledby="honors-h">
+      <div class="section-head"><span class="num">08</span><h2 id="honors-h">Service &amp; Honors</h2></div>
+      <div class="grid two honors-grid">
+        <div class="card">
+          <h3>Peer review</h3>
+          <p>Reviewer for machine learning conferences and biomedical journals.</p>
+          <ul class="chips">
+            <li>NeurIPS 2025</li><li>NeurIPS 2026</li><li>ICLR</li><li>IEEE JBHI</li><li>IEEE TCE</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Honors &amp; awards</h3>
+          <ul class="honors">
+            <li><span class="y">2020</span><span class="what"><b>Excellent Project &amp; Outstanding Paper Award</b>, CSU Innovation and Entrepreneurship Annual Conference</span></li>
+            <li><span class="y">2020</span><span class="what"><b>Second Prize</b>, Mathematical Contest in Modeling (MCM)</span></li>
+            <li><span class="y">2019</span><span class="what"><b>Second Prize</b>, Mathematical Contest in Modeling (MCM)</span></li>
+            <li><span class="y">2019</span><span class="what"><b>Third Prize</b>, 18th National University Student Robotics Competition (RoboMaster)</span></li>
+            <li><span class="y">2018</span><span class="what"><b>Second Prize</b>, 13th CSU Mathematical Modeling Competition</span></li>
+            <li><span class="y">2018</span><span class="what"><b>Third Prize</b>, National English Competition for College Students (NECCS)</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="beyond" aria-labelledby="beyond-h">
+      <div class="section-head"><span class="num">09</span><h2 id="beyond-h">Beyond Research</h2></div>
+      <ul class="beyond">
+        <li>📷 Landscape photography</li>
+        <li>🍳 Cooking</li>
+        <li>🧭 Traveling &amp; discovering local food</li>
+        <li>📚 Philosophy</li>
+        <li>🏓 Table tennis</li>
+      </ul>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-h" style="padding-top:0">
+      <div class="contact">
+        <div>
+          <h2 id="contact-h">Let's talk</h2>
+          <p>I'm looking for research and machine learning internships. If my work fits your team, I'd be glad to hear from you.</p>
+        </div>
+        <div class="actions" style="margin-top:0">
+          <a class="btn primary" href="mailto:sl5074@rit.edu">sl5074@rit.edu</a>
+          <a class="btn" href="https://github.com/Helena-SC" target="_blank" rel="noopener">github.com/Helena-SC</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
-    © <span id="year"></span> Shichang Lian
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Shichang Lian</span>
+      <span>Last updated December 2026</span>
+    </div>
   </footer>
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Highlight the nav link for the section currently in view.
+    (function () {
+      var links = Array.prototype.slice.call(document.querySelectorAll(".nav li a"));
+      var byId = {};
+      links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+      if (!("IntersectionObserver" in window)) return;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting && byId[e.target.id]) {
+            links.forEach(function (a) { a.classList.remove("active"); });
+            byId[e.target.id].classList.add("active");
+          }
+        });
+      }, { rootMargin: "-45% 0px -50% 0px" });
+      Object.keys(byId).forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) io.observe(el);
+      });
+    })();
   </script>
 </body>
 </html>
