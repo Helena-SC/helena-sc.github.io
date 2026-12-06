@@ -2,7 +2,7 @@
 
 Hi! Thanks for discovering my personal web!
 
-**Live site:** https://helena-sc.github.io/Personal-Web/
+**Live site:** https://helena-sc.github.io/
 
 I'm a Ph.D. student at Rochester Institute of Technology (Computational Biomedicine Laboratory) working on
 physics-informed machine learning for ECG analysis, cardiac imaging and digital twins.
