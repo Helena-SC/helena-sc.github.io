@@ -9,8 +9,8 @@ physics-informed machine learning for ECG analysis, cardiac imaging and digital 
 
 ## About this repo
 
-A single static page (`index.html`) with no build step and no external dependencies, served by GitHub Pages
-from the `main` branch. It adapts to light and dark mode, works on phones, and prints cleanly.
+A single static page (`index.html`, images in `assets/img/`) with no build step and no external dependencies,
+served by GitHub Pages from the `main` branch. On wide screens a sidebar table of contents follows the scroll. It adapts to light and dark mode, works on phones, and prints cleanly.
 
 ## Preview locally
 
