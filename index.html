@@ -349,6 +349,26 @@
     .gallery a:hover img { transform: scale(1.025); }
     .gallery-note { margin: .8rem 0 0; color: var(--muted); font-size: .9rem; }
 
+    /* ---------- Showcase (TFT Beginner Hub) ---------- */
+    .showcase { padding: 1.75rem; gap: 1.5rem; }
+    .sc-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 1.75rem; align-items: center; }
+    .sc-intro h3 { font-size: 1.35rem; margin-bottom: .6rem; }
+    .sc-intro p { margin-bottom: 1.1rem; }
+    .stats { list-style: none; display: flex; flex-wrap: wrap; gap: .75rem 1.75rem; margin: 0 0 1.25rem; padding: 0; }
+    .stats b { display: block; font-family: var(--serif); font-size: 1.35rem; line-height: 1.2; color: var(--text); }
+    .stats span { font-size: .8rem; color: var(--muted); }
+    .shot { margin: 0; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: #0b0d12; display: block; }
+    .shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; transition: transform .5s ease; }
+    .shot:hover img { transform: scale(1.02); }
+    .shot figcaption { font-size: .78rem; color: var(--muted); padding: .4rem .65rem; background: var(--surface); border-top: 1px solid var(--border); }
+    .shot-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; }
+    .shot-row a { display: block; overflow: hidden; }
+    .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem 1.5rem; }
+    .features h4 { margin: 0 0 .3rem; font-size: .98rem; }
+    .features h4::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; background: var(--accent); margin-right: .55rem; vertical-align: 1px; }
+    .features p { margin: 0; color: var(--muted); font-size: .93rem; }
+    .showcase .chips { margin-top: 0; }
+
     /* ---------- Responsive ---------- */
     @media (max-width: 960px) {
       .brand { display: none; }
@@ -358,6 +378,8 @@
       .grid.three, .skills, .highlights { grid-template-columns: 1fr 1fr; }
       .card.featured { grid-template-columns: 1fr; gap: 1.15rem; }
       .card.featured .media { order: -1; }
+      .sc-top { grid-template-columns: 1fr; }
+      .sc-top .shot { order: -1; }
     }
     @media (max-width: 640px) {
       body { font-size: 16px; }
@@ -368,12 +390,14 @@
       .nav .wrap { justify-content: flex-start; }
       .timeline > li { padding-left: 1.25rem; }
       .gallery { grid-template-columns: 1fr; }
+      .shot-row, .features { grid-template-columns: 1fr; }
+      .showcase { padding: 1.25rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .ecg .sweep { animation: none; }
       .ecg .sweep { stroke-dasharray: none; }
-      .btn, .gallery img, .toc a { transition: none; }
+      .btn, .gallery img, .shot img, .toc a { transition: none; }
     }
     @media print {
       .nav, .sidebar, .ecg, .actions, .skip { display: none; }
@@ -611,22 +635,13 @@
       </div>
 
       <h3 class="sub">Software engineering &amp; side projects</h3>
-      <div class="grid three">
+      <div class="grid two">
         <article class="card">
           <div class="media"><svg class="ill" viewBox="0 0 330 176" role="img" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid meet"><rect x="14" y="14" width="302" height="148" rx="10" class="fsurf sb" stroke-width="1.4"/><path d="M14,36 L316,36" class="n sb" stroke-width="1.2"/><circle cx="30" cy="25" r="3.6" class="fa"/><circle cx="42" cy="25" r="3.6" class="fb"/><circle cx="54" cy="25" r="3.6" class="fb"/><text x="28" y="58" class="mono pa">$</text><text x="42" y="58" class="mono ">POST /api/auth/login</text><text x="28" y="79" class="mono ">→</text><text x="42" y="79" class="mono dim">{ access_token, user }</text><text x="28" y="100" class="mono pa">$</text><text x="42" y="100" class="mono ">GET /api/tasks?status=pending&amp;sort=due_date</text><text x="28" y="121" class="mono ">→</text><text x="42" y="121" class="mono dim">[ { task_id, title, priority, … } ]</text><text x="28" y="142" class="mono pa">$</text><text x="42" y="142" class="mono ">POST /api/categories</text></svg></div>
           <div class="kicker">Team project</div>
           <h3>TaskMaster: collaborative task manager API</h3>
           <p>A REST backend built over three agile sprints, with JWT auth, role-based access control, teams, subtasks, multi-user assignment, recurring tasks (iCalendar RRULE) and automated tests.</p>
           <ul class="chips"><li>Flask</li><li>SQLAlchemy</li><li>REST</li><li>JWT</li><li>SQL</li></ul>
-        </article>
-
-        <article class="card">
-          <div class="media"><img src="assets/img/tft-hub.jpg" width="960" height="540" alt="Screenshot of the TFT Beginner Hub home page" loading="lazy" decoding="async"></div>
-          <div class="kicker">Web · Live</div>
-          <h3>TFT Beginner Hub</h3>
-          <p>A free, bilingual (English / 中文) beginner guide to Teamfight Tactics that collects tips scattered across TikTok, Xiaohongshu and Discord. Static site with a custom i18n layer, quizzes and per-patch data updates.</p>
-          <ul class="chips"><li>JavaScript</li><li>HTML / CSS</li><li>i18n</li><li>Netlify</li></ul>
-          <div class="links"><a href="https://tft-beginner-hub.netlify.app" target="_blank" rel="noopener">Live site ↗</a></div>
         </article>
 
         <article class="card">
@@ -763,6 +778,53 @@
         <li>📚 Philosophy</li>
         <li>🏓 Table tennis</li>
       </ul>
+
+      <h3 class="sub">Side project · TFT Beginner Hub</h3>
+      <article class="card showcase">
+        <div class="sc-top">
+          <div class="sc-intro">
+            <div class="kicker">Web · Live since May 2026</div>
+            <h3>TFT Beginner Hub</h3>
+            <p>Beginner advice for Teamfight Tactics is scattered across TikTok, Xiaohongshu and Discord. I designed, built and still run a free, bilingual guide that collects it in one place: nine short chapters, an advanced training page and an interactive board simulator.</p>
+            <ul class="stats">
+              <li><b>9</b><span>chapters</span></li>
+              <li><b>EN / 中文</b><span>every page</span></li>
+              <li><b>Patch 18.2</b><span>kept current</span></li>
+              <li><b>62</b><span>commits</span></li>
+            </ul>
+            <div class="actions" style="margin-top:0">
+              <a class="btn primary" href="https://tft-beginner-hub.netlify.app" target="_blank" rel="noopener">Visit the site ↗</a>
+            </div>
+          </div>
+          <a class="shot" href="https://tft-beginner-hub.netlify.app" target="_blank" rel="noopener"><img src="assets/img/tft-hub.jpg" width="960" height="540" alt="TFT Beginner Hub home page: Learn TFT From Zero" loading="lazy" decoding="async"></a>
+        </div>
+        <div class="shot-row">
+          <figure class="shot"><a href="assets/img/tft-home-zh.jpg" target="_blank" rel="noopener"><img src="assets/img/tft-home-zh.jpg" width="960" height="540" alt="TFT Beginner Hub home page in Chinese" loading="lazy" decoding="async"></a><figcaption>Full Chinese mode</figcaption></figure>
+          <figure class="shot"><a href="assets/img/tft-sim.jpg" target="_blank" rel="noopener"><img src="assets/img/tft-sim.jpg" width="960" height="540" alt="Board simulator with a champion pool, a hex board and live board analysis" loading="lazy" decoding="async"></a><figcaption>Board simulator with live analysis</figcaption></figure>
+          <figure class="shot"><a href="assets/img/tft-comps.jpg" target="_blank" rel="noopener"><img src="assets/img/tft-comps.jpg" width="960" height="540" alt="Advanced Training page listing starter team compositions for the current patch" loading="lazy" decoding="async"></a><figcaption>Patch meta comps</figcaption></figure>
+        </div>
+        <div class="features">
+          <div>
+            <h4>Interactive tools</h4>
+            <p>A board simulator: place champions, assign items and see trait activations, DPS estimates, effective HP and rolling cost live. It also opens in a floating picture-in-picture window. Plus quizzes and champion and trait browsers.</p>
+          </div>
+          <div>
+            <h4>Fully bilingual</h4>
+            <p>A custom i18n layer switches every page between English and Chinese, including content rendered by JavaScript. Every in-game name is checked against the official Chinese game data.</p>
+          </div>
+          <div>
+            <h4>Self-updating game data</h4>
+            <p>Python scripts pull champion, trait, item and augment data from Community Dragon, regenerate the site's data files, diff each patch and flag what needs a manual review. A scheduled job commits the update and Netlify redeploys.</p>
+          </div>
+          <div>
+            <h4>Shipped and maintained</h4>
+            <p>SEO metadata and a sitemap, a feedback form, build-time stripping of source and raw data from the live site, and a daily monitor that searches the web for copies of the guide.</p>
+          </div>
+        </div>
+        <ul class="chips"><li>JavaScript</li><li>HTML / CSS</li><li>Python</li><li>i18n</li><li>Data pipelines</li><li>Netlify</li></ul>
+      </article>
+
+      <h3 class="sub">Landscape photography</h3>
       <div class="gallery">
         <figure class="wide"><a href="assets/img/photo-lake-1600.jpg" target="_blank" rel="noopener"><img src="assets/img/photo-lake-1600.jpg" srcset="assets/img/photo-lake-800.jpg 800w, assets/img/photo-lake-1600.jpg 1600w" sizes="(min-width: 1180px) 900px, 100vw" width="1600" height="593" alt="Panorama of a quiet lake framed by bare trees and green marsh grass" loading="lazy" decoding="async"></a></figure>
         <figure><a href="assets/img/photo-valley-1600.jpg" target="_blank" rel="noopener"><img src="assets/img/photo-valley-1600.jpg" srcset="assets/img/photo-valley-800.jpg 800w, assets/img/photo-valley-1600.jpg 1600w" sizes="(min-width: 1180px) 450px, (min-width: 640px) 50vw, 100vw" width="1600" height="593" alt="Panorama of a green valley under a wide blue sky" loading="lazy" decoding="async"></a></figure>
