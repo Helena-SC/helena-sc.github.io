@@ -142,7 +142,7 @@ a:hover { text-decoration-thickness: 2px; }
     radial-gradient(460px 280px at 82% 18%, color-mix(in srgb, var(--glow-2) 10%, transparent), transparent 70%);
   filter: blur(8px);
 }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 2.75rem; align-items: center; margin-bottom: 3.25rem; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 2.75rem; align-items: center; margin-bottom: 3.25rem; }
 .eyebrow {
   font-size: .78rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase;
   color: var(--muted); margin: 0 0 1.1rem;
@@ -168,6 +168,8 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .btn.primary:hover { box-shadow: 0 10px 28px -8px color-mix(in srgb, var(--accent) 80%, transparent); }
 .btn svg { width: 18px; height: 18px; flex: none; }
+.hero .actions { gap: .6rem; }
+.hero .btn { padding: .66rem 1rem; }
 
 /* ---------- Interactive tissue (hero) ---------- */
 .tissue {
@@ -225,6 +227,9 @@ section { padding: 5rem 0 0; scroll-margin-top: 60px; }
 }
 .section-head .num { font-size: .8rem; color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
 .section-head::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--border), transparent); transform: translateY(-8px); }
+.section-link { margin: -.9rem 0 1.4rem; font-size: .92rem; font-weight: 600; }
+.section-link a { text-decoration: none; }
+.section-link a:hover { text-decoration: underline; }
 .lead { max-width: 46rem; }
 .lead p { margin: 0 0 1rem; }
 .muted { color: var(--muted); }
@@ -352,7 +357,7 @@ section { padding: 5rem 0 0; scroll-margin-top: 60px; }
 }
 .contact h2 { font-family: var(--display); font-weight: 800; font-size: 2rem; line-height: 1.18; letter-spacing: .012em; margin: 0 0 .45rem; }
 .contact p { margin: 0; color: var(--muted); max-width: 34rem; }
-.btn.copy svg { width: 16px; height: 16px; }
+.contact .btn svg { width: 16px; height: 16px; }
 
 footer { padding: 2.5rem 0 3rem; color: var(--muted); font-size: .86rem; }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; }
