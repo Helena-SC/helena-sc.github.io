@@ -17,7 +17,7 @@ A static site with no build step and no external requests, served by GitHub Page
 | `assets/css/site.css` | Styles, light/dark themes |
 | `assets/js/site.js` | Interactions: theme toggle, scroll spy, reveal, lightbox, copy email, and the hero's interactive tissue model |
 | `assets/img/` | Photos and screenshots |
-| `assets/fonts/` | Self-hosted Inter and Instrument Serif (SIL OFL, licenses included) |
+| `assets/fonts/` | Self-hosted Inter for body text (SIL OFL, license included); headings use the system stack ("Segoe UI", system-ui), same as TFT Beginner Hub |
 
 The hero's tissue panel is a toy excitable-medium model (Greenberg–Hastings cellular automaton) with
 fibre-aligned neighbourhoods; it pauses when off screen and respects reduced-motion settings. It adapts to light and dark mode, works on phones, and prints cleanly.
